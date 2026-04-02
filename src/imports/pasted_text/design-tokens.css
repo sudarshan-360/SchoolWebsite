@@ -1,0 +1,984 @@
+════════════════════════════════════════════════════════════
+  SCHOOLFINDER — PREMIUM SCHOOL DISCOVERY PLATFORM
+  Product Brief & Full Build Specification — Version 2
+════════════════════════════════════════════════════════════
+
+CONTEXT
+───────
+Build a production-grade, visually exceptional school discovery 
+platform called "SchoolFinder" — designed for Indian parents 
+relocating across states who need to find, compare, and apply 
+to schools for their children. The experience must feel as 
+polished and trustworthy as a top-tier SaaS product.
+
+NO placeholder emojis anywhere in the UI. Every icon must be 
+a proper SVG from the Lucide Icons library (CDN import below).
+All icons are rendered as inline SVG or via lucide.createIcons().
+
+Lucide CDN:
+<script src="https://unpkg.com/lucide@latest"></script>
+
+Icon usage pattern:
+<i data-lucide="search" class="icon"></i>
+Then call lucide.createIcons() on DOMContentLoaded.
+
+Icon reference map for this project:
+  Navigation   → lucide: "graduation-cap" (logo mark)
+  Search       → lucide: "search"
+  Location pin → lucide: "map-pin"
+  School/Board → lucide: "book-open"
+  Rating/Star  → lucide: "star" (filled via CSS fill)
+  Fees/Money   → lucide: "indian-rupee"
+  Transport    → lucide: "bus"
+  Hostel       → lucide: "home"
+  Calendar     → lucide: "calendar"
+  Phone        → lucide: "phone"
+  Email        → lucide: "mail"
+  WhatsApp     → lucide: "message-circle"
+  Share        → lucide: "share-2"
+  Bookmark     → lucide: "bookmark"
+  Compare      → lucide: "git-compare"
+  Filter       → lucide: "sliders-horizontal"
+  Sort         → lucide: "arrow-up-down"
+  Grid view    → lucide: "layout-grid"
+  List view    → lucide: "layout-list"
+  Language     → lucide: "globe"
+  Menu (mob)   → lucide: "menu"
+  Close        → lucide: "x"
+  Check        → lucide: "check"
+  Arrow right  → lucide: "arrow-right"
+  ChevronDown  → lucide: "chevron-down"
+  Info         → lucide: "info"
+  Upload doc   → lucide: "file-up"
+  Clock        → lucide: "clock"
+  Users        → lucide: "users"
+  Distance     → lucide: "navigation"
+  Car          → lucide: "car"
+  Train/Metro  → lucide: "train"
+  Walk         → lucide: "footprints"
+  Science lab  → lucide: "flask-conical"
+  Sports       → lucide: "dumbbell"
+  Computer lab → lucide: "monitor"
+  Library      → lucide: "library"
+  Auditorium   → lucide: "mic-2"
+  Pool         → lucide: "waves"
+  Art room     → lucide: "palette"
+  Medical      → lucide: "stethoscope"
+  External link→ lucide: "external-link"
+  Download     → lucide: "download"
+  Scroll down  → lucide: "chevrons-down"
+  Geolocation  → lucide: "crosshair"
+  Target/CTA   → lucide: "zap"
+  Settings     → lucide: "settings-2"
+
+Icon sizing conventions:
+  .icon-xs  { width: 14px; height: 14px; }
+  .icon-sm  { width: 16px; height: 16px; }
+  .icon-md  { width: 20px; height: 20px; }
+  .icon-lg  { width: 24px; height: 24px; }
+  .icon-xl  { width: 32px; height: 32px; }
+  .icon-2xl { width: 48px; height: 48px; }
+
+Icon color conventions:
+  Default:   stroke: currentColor
+  Muted:     stroke: var(--text-muted)
+  Accent:    stroke: var(--accent-blue)
+  Gold:      stroke: var(--accent-gold)
+  Success:   stroke: var(--accent-green)
+  On dark bg: stroke: rgba(255,255,255,0.7)
+
+════════════════════════════════════════════════════════════
+  01 — DESIGN SYSTEM
+════════════════════════════════════════════════════════════
+
+COLOR TOKENS
+────────────
+:root {
+  /* Backgrounds */
+  --bg-base:       #070B14;   /* page background */
+  --bg-surface:    #0D1424;   /* card/panel background */
+  --bg-elevated:   #131C30;   /* raised card, modal */
+  --bg-overlay:    rgba(255,255,255,0.04); /* subtle row alt */
+
+  /* Borders */
+  --border-subtle: rgba(255,255,255,0.06);
+  --border-default:rgba(255,255,255,0.10);
+  --border-strong: rgba(255,255,255,0.18);
+
+  /* Text */
+  --text-primary:  #F0F4FF;
+  --text-secondary:#8A94AD;
+  --text-muted:    #4E5872;
+  --text-inverse:  #070B14;
+
+  /* Accent — Blue (primary action) */
+  --accent-blue:   #3B82F6;
+  --accent-blue-dim:#1D4ED8;
+  --accent-blue-glow: rgba(59,130,246,0.25);
+
+  /* Accent — Gold (Indian warmth, secondary CTA) */
+  --accent-gold:   #F59E0B;
+  --accent-gold-dim:#B45309;
+  --accent-gold-glow: rgba(245,158,11,0.20);
+
+  /* Accent — Green (success, fees, positive) */
+  --accent-green:  #10B981;
+  --accent-green-dim:#065F46;
+
+  /* Accent — Red (deadline, alert) */
+  --accent-red:    #EF4444;
+
+  /* Gradients */
+  --grad-hero: linear-gradient(135deg, #070B14 0%, #0F1E3D 50%, #0A1628 100%);
+  --grad-blue: linear-gradient(135deg, #1D4ED8, #3B82F6);
+  --grad-gold: linear-gradient(135deg, #B45309, #F59E0B);
+  --grad-text: linear-gradient(90deg, #3B82F6, #F59E0B);
+  --grad-card: linear-gradient(145deg, rgba(59,130,246,0.08), rgba(245,158,11,0.04));
+
+  /* Shadows */
+  --shadow-sm:  0 1px 3px rgba(0,0,0,0.4);
+  --shadow-md:  0 4px 16px rgba(0,0,0,0.5);
+  --shadow-lg:  0 12px 40px rgba(0,0,0,0.6);
+  --shadow-blue:0 8px 32px rgba(59,130,246,0.25);
+  --shadow-gold:0 8px 32px rgba(245,158,11,0.20);
+
+  /* Radius */
+  --radius-sm:  6px;
+  --radius-md:  10px;
+  --radius-lg:  16px;
+  --radius-xl:  24px;
+  --radius-full:9999px;
+
+  /* Spacing scale (8px base) */
+  --space-1: 4px;   --space-2: 8px;   --space-3: 12px;
+  --space-4: 16px;  --space-5: 20px;  --space-6: 24px;
+  --space-8: 32px;  --space-10: 40px; --space-12: 48px;
+  --space-16: 64px;
+
+  /* Transitions */
+  --ease: cubic-bezier(0.4, 0, 0.2, 1);
+  --duration-fast: 150ms;
+  --duration-base: 250ms;
+  --duration-slow: 400ms;
+}
+
+TYPOGRAPHY
+──────────
+Font stack (import from Google Fonts):
+  Display:   'Syne', sans-serif (weights: 600, 700, 800)
+  Body:      'DM Sans', sans-serif (weights: 300, 400, 500)
+  Mono/Data: 'DM Mono', monospace (weight: 400)
+
+Scale:
+  --text-xs:   11px / 1.4
+  --text-sm:   13px / 1.5
+  --text-base: 15px / 1.6
+  --text-md:   17px / 1.5
+  --text-lg:   20px / 1.4
+  --text-xl:   24px / 1.3
+  --text-2xl:  32px / 1.2
+  --text-3xl:  42px / 1.1
+  --text-4xl:  56px / 1.05
+  --text-5xl:  72px / 1.0
+
+Rules:
+  - Headings: Syne, font-weight: 700
+  - Body text: DM Sans, font-weight: 400
+  - Labels/captions: DM Sans, font-weight: 500, letter-spacing: 0.04em, 
+    uppercase for category labels only
+  - Stats/numbers: Syne, font-weight: 800
+  - Code/data: DM Mono
+  - NO bold italic combinations in body text
+  - Gradient text: background-clip: text; -webkit-background-clip: text; 
+    color: transparent; background-image: var(--grad-text)
+
+GLASSMORPHISM COMPONENT SPEC
+─────────────────────────────
+.glass-card {
+  background: rgba(13, 20, 36, 0.7);
+  backdrop-filter: blur(20px) saturate(160%);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-lg);
+}
+
+.glass-card:hover {
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-blue);
+  transform: translateY(-4px);
+  transition: all var(--duration-base) var(--ease);
+}
+
+BUTTON SYSTEM
+─────────────
+Primary:    background: var(--grad-blue); color: white; 
+            box-shadow: var(--shadow-blue)
+            Hover: filter: brightness(1.1); transform: translateY(-1px)
+Secondary:  background: transparent; border: 1px solid var(--border-strong); 
+            color: var(--text-primary)
+            Hover: background: var(--bg-overlay); border-color: var(--accent-blue)
+Gold CTA:   background: var(--grad-gold); color: var(--text-inverse)
+            box-shadow: var(--shadow-gold)
+Ghost:      background: transparent; color: var(--text-secondary)
+            Hover: color: var(--text-primary)
+Danger:     background: transparent; border: 1px solid var(--accent-red); 
+            color: var(--accent-red)
+
+All buttons:
+  - border-radius: var(--radius-full) for pill shape
+  - padding: 10px 22px (medium), 8px 16px (small), 14px 32px (large)
+  - font: DM Sans, 14px, weight 500
+  - display: inline-flex; align-items: center; gap: 8px
+  - Lucide icon always left of text label (icon-sm size)
+  - transition: all 200ms var(--ease)
+  - No uppercase transforms
+
+BADGE / TAG SYSTEM
+──────────────────
+Board badges (colored pill):
+  CBSE:       background: rgba(59,130,246,0.12); color: #60A5FA; 
+              border: 1px solid rgba(59,130,246,0.25)
+  ICSE:       background: rgba(16,185,129,0.12); color: #34D399;
+              border: 1px solid rgba(16,185,129,0.25)
+  State Board:background: rgba(245,158,11,0.12); color: #FCD34D;
+              border: 1px solid rgba(245,158,11,0.25)
+  IB/IGCSE:   background: rgba(168,85,247,0.12); color: #C084FC;
+              border: 1px solid rgba(168,85,247,0.25)
+  Government: background: rgba(239,68,68,0.12);  color: #FCA5A5;
+              border: 1px solid rgba(239,68,68,0.25)
+All badges: border-radius: var(--radius-full); 
+            font: DM Sans 12px weight 500; padding: 4px 10px
+            Include a board-specific Lucide icon (book-open) at icon-xs
+
+Status badges:
+  Active/Open:background: rgba(16,185,129,0.12); dot: #10B981
+  Closed:     background: rgba(239,68,68,0.12); dot: #EF4444
+  Upcoming:   background: rgba(245,158,11,0.12); dot: #F59E0B
+  Dot is a 6px circle, pulsing CSS animation if "Active"
+
+STAR RATING COMPONENT
+──────────────────────
+Use Lucide "star" icons:
+  Filled star: <i data-lucide="star"> with CSS: fill: #F59E0B; stroke: #F59E0B
+  Half star:   CSS clip-path trick on half the icon
+  Empty star:  fill: transparent; stroke: var(--text-muted)
+Rating number: DM Mono font, color: var(--text-primary)
+Review count:  DM Sans 12px, color: var(--text-muted)
+
+════════════════════════════════════════════════════════════
+  02 — GLOBAL LAYOUT & NAVIGATION
+════════════════════════════════════════════════════════════
+
+NAVBAR
+──────
+Structure: fixed top, full width, z-index: 100
+Default state:
+  - background: transparent
+  - padding: 0 56px; height: 68px
+  - logo left: Lucide "graduation-cap" icon (icon-lg, stroke: var(--accent-blue))
+    + wordmark "SchoolFinder" in Syne 600, 
+    "School" in var(--text-primary), "Finder" in gradient text
+  - nav links center: DM Sans 14px weight 500, color: var(--text-secondary)
+    Active link: color var(--text-primary) + 2px bottom border in accent-blue
+    Hover: color var(--text-primary), transition 150ms
+    Links: Home / Schools / Location / Admission / Contact
+  - nav right: Language selector + Primary CTA button
+
+Scrolled state (after 60px scroll):
+  - background: rgba(7,11,20,0.85)
+  - backdrop-filter: blur(24px) saturate(150%)
+  - border-bottom: 1px solid var(--border-subtle)
+  - height: 58px (compressed)
+  - transition: all 300ms ease
+
+Language Selector:
+  - Trigger: Lucide "globe" icon (icon-md) + text "EN" + Lucide "chevron-down" 
+    (icon-xs) — button style: ghost
+  - Dropdown: glass-card, 180px wide, 8px below trigger
+  - Options: English / தமிழ் / हिन्दी / తెలుగు / ಕನ್ನಡ / മലയാളം
+  - Each option: 14px DM Sans, left-align, hover background: var(--bg-overlay)
+
+Mobile Navbar (< 768px):
+  - Hamburger: Lucide "menu" icon button (ghost style)
+  - Opens full-screen overlay: background: var(--bg-base), 
+    opacity 0→1 + translateX(-100%→0), 300ms
+  - Nav links vertical, 24px each, Syne font
+  - Close: Lucide "x" icon top-right
+  - Language + CTA at bottom of overlay
+
+PAGE TRANSITIONS
+────────────────
+On page switch: 
+  Outgoing page: opacity 1→0, translateY(0→-16px), 250ms ease-in
+  Incoming page: opacity 0→1, translateY(16px→0), 250ms ease-out, 50ms delay
+JS: add/remove .page-exit .page-enter CSS classes
+
+SCROLL ANIMATIONS
+─────────────────
+All content sections use Intersection Observer:
+  threshold: 0.12
+  rootMargin: "0px 0px -60px 0px"
+  Entry animation: opacity: 0 + translateY(32px) → opacity: 1 + translateY(0)
+  Duration: 500ms, var(--ease)
+  Stagger children: 80ms delay increments using nth-child delays
+Add class .animate-ready to all animated elements on init.
+Add class .animated when they enter viewport.
+
+════════════════════════════════════════════════════════════
+  03 — PAGE 1: HOME
+════════════════════════════════════════════════════════════
+
+HERO (100vh)
+────────────
+Background: var(--grad-hero)
+  + animated gradient mesh: 3 large radial-gradient blobs 
+    (navy, deep indigo, dark teal) animating with @keyframes, 
+    duration 12s–18s, infinite alternate, opacity 0.6
+  + CSS grain texture overlay: 
+    background-image: url("data:image/svg+xml,...") 
+    with turbulence filter, opacity: 0.035, pointer-events: none
+
+Layout: centered, max-width 860px, text-align center
+
+Content (staggered entrance — each element delays by 100ms):
+  1. Eyebrow label:
+     Pill badge, border: 1px solid var(--border-strong)
+     background: var(--bg-overlay)
+     Lucide "zap" icon (icon-xs, stroke: var(--accent-gold)) 
+     + text "India's Most Trusted School Discovery Platform"
+     font: DM Sans 12px weight 500, color: var(--text-secondary)
+     letter-spacing: 0.05em
+
+  2. Headline (Syne 800, var(--text-4xl)):
+     Line 1: "Find the Perfect School" — color: var(--text-primary)
+     Line 2: "for Your Child" — gradient text (var(--grad-text))
+     
+  3. Subheadline (DM Sans 400, var(--text-md), var(--text-secondary)):
+     "Multilingual, verified school information for families 
+     relocating across India. Compare schools, plan transport, 
+     and apply — all in one place."
+
+  4. Search Bar:
+     Container: glass-card, max-width 640px, border-radius: var(--radius-full)
+     padding: 8px 8px 8px 20px
+     Left: Lucide "search" icon (icon-md, stroke: var(--text-muted))
+     Input: DM Sans 15px, background: transparent, no border/outline
+       placeholder: typewriter cycling text — 
+         "Search CBSE schools in Chennai..."
+         "Find schools with hostel in Bangalore..."
+         "Compare IB schools near Mylapore..."
+       (typewriter effect: delete+retype cycle, 2.5s per phrase)
+     Right: Primary button "Search" with Lucide "arrow-right" icon
+     On focus: container border → var(--accent-blue), 
+               box-shadow: 0 0 0 3px var(--accent-blue-glow)
+
+  5. Quick filter chips (horizontal scroll, no scrollbar):
+     Chips: CBSE / ICSE / State Board / IB / Government / With Hostel
+     Style: background: var(--bg-elevated); 
+            border: 1px solid var(--border-default);
+            border-radius: var(--radius-full); 
+            padding: 7px 16px; font: DM Sans 13px 500
+            Lucide icon left per chip:
+              CBSE/ICSE/IB → "book-open"
+              State Board  → "landmark"
+              Government   → "building-2"
+              With Hostel  → "home"
+     Active/hover chip: border-color: var(--accent-blue); 
+                        background: rgba(59,130,246,0.10);
+                        color: var(--text-primary)
+
+  6. Scroll indicator (bottom of hero):
+     Position: absolute, bottom: 32px, left: 50%, translateX(-50%)
+     Lucide "chevrons-down" icon (icon-md, var(--text-muted))
+     Text below: "Scroll to explore" DM Sans 12px var(--text-muted)
+     Animation: translateY(0→8px→0) infinite 2s ease-in-out
+
+STATS RIBBON
+────────────
+background: var(--bg-surface); 
+border-top: 1px solid var(--border-subtle);
+border-bottom: 1px solid var(--border-subtle);
+padding: 28px 56px
+
+4 columns, CSS Grid, equal width, dividers via border-right
+
+Each stat:
+  - Number: Syne 800 var(--text-3xl), gradient text (var(--grad-text))
+    Animated counter (counts up from 0 when entering viewport)
+    Use requestAnimationFrame, 1.2s duration, ease-out
+  - Suffix: Syne 800 var(--text-xl) (the "+", "k+" etc)
+  - Label: DM Sans 13px 400, var(--text-muted)
+  - Icon above number: Lucide icon (icon-sm, stroke: var(--text-muted)):
+    Schools → "building-2"
+    Cities  → "map-pin"
+    Languages → "globe"
+    Families → "users"
+
+FEATURED SCHOOLS — BENTO GRID
+──────────────────────────────
+Section: padding 80px 56px
+Section label (above heading): 
+  DM Sans 11px 500 uppercase letter-spacing: 0.12em, color: var(--accent-blue)
+Heading: Syne 700 var(--text-2xl) var(--text-primary)
+Sub: DM Sans 15px var(--text-secondary)
+
+Grid: CSS Grid
+  grid-template-columns: 2fr 1fr
+  grid-template-rows: auto auto
+  gap: 16px
+
+Card spec (glass-card + hover effects):
+  Left large card: rowspan 2
+    - School name: Syne 700 20px
+    - Board badge (colored system above)
+    - Location: Lucide "map-pin" icon-xs + DM Sans 13px var(--text-secondary)
+    - Rating: star icons + number + "(N reviews)"
+    - Facilities row: 3 Lucide icons with labels (icon-sm each)
+    - Fees: Lucide "indian-rupee" icon-sm + amount, 
+            color: var(--accent-green), font: DM Mono 14px
+    - Actions: Primary "View Details" button + Ghost "Compare" button
+      Both with relevant Lucide icons
+    - Top-right corner: Lucide "bookmark" icon button (ghost, icon-md)
+    
+  Right 2 cards: smaller, same structure but condensed
+  
+Hover shimmer effect (CSS only):
+  .card::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(105deg, transparent 40%, 
+                rgba(255,255,255,0.04) 50%, transparent 60%);
+    transform: translateX(-100%);
+    transition: transform 600ms var(--ease);
+  }
+  .card:hover::after { transform: translateX(100%); }
+
+"Browse All Schools" CTA:
+  Center-aligned, Secondary button style
+  Lucide "arrow-right" icon, text: "Browse all 500+ schools"
+
+HOW IT WORKS
+────────────
+Section: padding 80px 56px, background: var(--bg-surface)
+Heading centered
+
+4 steps in CSS Grid 4-col:
+  Each step card (glass-card):
+    - Step number: Syne 800 80px, color: rgba(255,255,255,0.03), 
+      position: absolute top-right (ghost watermark)
+    - Icon circle: 48px circle, background: var(--bg-elevated), 
+      border: 1px solid var(--border-default),
+      Lucide icon inside (icon-lg, stroke: var(--accent-blue))
+      Icons: "search" / "git-compare" / "navigation" / "file-up"
+    - Step label: DM Sans 11px 500 uppercase letter-spacing: 0.1em
+                  color: var(--accent-blue)
+    - Title: Syne 700 17px var(--text-primary)
+    - Description: DM Sans 14px var(--text-secondary)
+
+════════════════════════════════════════════════════════════
+  04 — PAGE 2: SCHOOL DIRECTORY
+════════════════════════════════════════════════════════════
+
+PAGE HEADER
+───────────
+background: var(--bg-surface); border-bottom: 1px solid var(--border-subtle)
+padding: 20px 56px
+Breadcrumb: Lucide "chevron-right" separators, DM Sans 12px
+Heading: Syne 700 28px
+Result count badge: right-aligned, glass-card style, small
+
+TOP TOOLBAR
+───────────
+background: var(--bg-base); border-bottom: 1px solid var(--border-subtle)
+padding: 12px 40px
+
+Left side:
+  - Lucide "sliders-horizontal" icon + "Filters" text, ghost button
+    (opens sidebar on mobile)
+  - Separate select dropdowns styled as pill buttons:
+    Each has Lucide "chevron-down" icon right side
+    City / Board / Fees / Type / Hostel
+    Styled: background: var(--bg-elevated); border: 1px solid var(--border-default)
+            border-radius: var(--radius-full); padding: 8px 14px
+            color: var(--text-secondary); DM Sans 13px
+    Active filter: border-color: var(--accent-blue); 
+                   color: var(--text-primary)
+
+Right side:
+  - Result count: DM Sans 13px var(--text-muted)
+  - Sort: Lucide "arrow-up-down" icon + dropdown, ghost button style
+  - View toggle: two buttons side by side
+    Lucide "layout-list" / "layout-grid"
+    Active: background: var(--bg-elevated); stroke: var(--accent-blue)
+
+LAYOUT: 320px sidebar + flex-1 main content
+
+SIDEBAR (sticky top: 68px)
+──────────────────────────
+glass-card style, padding: 24px, border-radius: var(--radius-lg)
+
+Section heading: DM Sans 11px 500 uppercase 0.1em tracking, var(--text-muted)
+
+Filter groups (smooth accordion):
+  - Trigger: DM Sans 14px 500 + Lucide "chevron-down" right, 
+             rotates 180° when open (CSS transform transition)
+  - Content: slides down with max-height transition
+
+Custom checkbox (pill toggle style):
+  Unselected: border: 1px solid var(--border-default); 
+              background: transparent; border-radius: var(--radius-full)
+  Selected:   background: rgba(59,130,246,0.12); 
+              border-color: var(--accent-blue);
+              Lucide "check" icon visible (icon-xs, stroke: var(--accent-blue))
+  Count: DM Mono 12px var(--text-muted) right-aligned
+
+Fees range slider:
+  Custom dual-handle range
+  Track: var(--border-default)
+  Fill: var(--grad-blue)
+  Handles: 14px circle, white border, blue background
+  Labels: DM Mono 13px below
+
+"Clear All Filters" button (bottom):
+  Ghost style, full width, Lucide "x" icon, var(--accent-red) color on hover
+
+SCHOOL LIST CARDS
+─────────────────
+List view card (full-width, glass-card):
+  Layout: flex row, gap: 20px, padding: 20px
+
+  Left thumbnail (120×100px, border-radius: var(--radius-md)):
+    - background: board-specific gradient (no emoji, just gradient + 
+      first letter of school name in Syne 800 48px, centered, 
+      color: rgba(255,255,255,0.15))
+    - Board color map:
+        CBSE:        linear-gradient(135deg, #1D4ED8, #3B82F6)
+        ICSE:        linear-gradient(135deg, #065F46, #10B981)  
+        State Board: linear-gradient(135deg, #B45309, #F59E0B)
+        IB/IGCSE:    linear-gradient(135deg, #6D28D9, #A855F7)
+        Government:  linear-gradient(135deg, #9F1239, #EF4444)
+
+  Center content:
+    - Name: Syne 700 17px var(--text-primary)
+    - Location row: Lucide "map-pin" icon-xs + DM Sans 13px var(--text-secondary)
+    - Board + rating row:
+        Board badge (system above) + star rating component + review count
+    - Facilities chips: max 4 shown, each with Lucide icon + label
+        (use icon map defined above), pill style, var(--bg-elevated)
+    - Fees: Lucide "indian-rupee" icon-sm + DM Mono 14px, 
+            color: var(--accent-green)
+
+  Right actions (flex column, align-end):
+    - Primary: "View Details" button with Lucide "arrow-right"
+    - Secondary: "Compare" button with Lucide "git-compare"
+    - Ghost row: Lucide "bookmark" + Lucide "map-pin" — icon-only ghost buttons
+
+  Card hover: translateY(-3px), border-color: var(--border-strong),
+              box-shadow: var(--shadow-blue), transition 200ms
+
+GRID VIEW:
+  3-column CSS grid
+  Compact card: thumbnail top (full width, 120px height), 
+  content below, actions at bottom
+  CSS 3D flip on hover (perspective: 800px):
+    Front: standard info
+    Back:  "Quick Stats" — 4 metrics in 2x2 grid, same color scheme
+    transform: rotateY(180deg), 400ms ease
+
+COMPARE BAR (fixed bottom):
+  Appears when ≥2 schools selected
+  Slides up from bottom: translateY(100%→0) 300ms ease
+  background: var(--bg-elevated); border-top: 1px solid var(--border-default)
+  padding: 16px 40px; display: flex; align-items: center; gap: 16px
+  
+  Selected schools: 48px circular thumbnails (board gradient + initial letter)
+                    with Lucide "x" icon to remove, 12px top-right
+  Spacer text: DM Sans 14px var(--text-muted) "Select up to 3 schools"
+  Right: Gold CTA button "Compare Now" with Lucide "git-compare" icon
+
+════════════════════════════════════════════════════════════
+  05 — PAGE 3: SCHOOL DETAILS
+════════════════════════════════════════════════════════════
+
+HERO BANNER
+───────────
+background: var(--bg-surface)
+  + watermark: school initial letter, Syne 800 320px, 
+    color: rgba(255,255,255,0.02), position: absolute right: -20px
+
+Left: 200×160px thumbnail (board gradient + initial letter, border-radius: 12px)
+  Overlay: board badge bottom-left
+
+Right content:
+  - School name: Syne 800 36px var(--text-primary)
+  - Meta row: 4 pill badges (Board / Founded / Type / Gender)
+    Each with appropriate Lucide icon + text, 
+    style: var(--bg-elevated) border var(--border-default)
+  - Rating: full star component + "4.8 out of 5.0" text + 
+            "(128 reviews)" link → scroll to reviews
+  - Actions row:
+      "Contact School" → Lucide "phone" icon, secondary button
+      "Apply Now" → Lucide "zap" icon, gold CTA button
+      "Get Directions" → Lucide "navigation" icon, secondary button
+      Bookmark icon button (ghost) → Lucide "bookmark"
+      Share icon button (ghost) → Lucide "share-2"
+
+STICKY DETAIL TABS (appear on scroll past hero):
+  Replaces navbar area; has same blur backdrop as scrolled navbar
+  Tabs: Overview / Facilities / Fee Structure / Hostel / Admission / Location
+  Active tab: Syne 600, color: var(--text-primary), 
+              animated 2px blue underline slides between tabs on click
+  Click: smooth scroll to section + update URL hash
+
+OVERVIEW SECTION (2-col: main + sticky sidebar)
+─────────────────
+Main:
+  About card (glass-card):
+    - "About the School" heading with Lucide "info" icon-sm
+    - Body: DM Sans 15px line-height 1.7
+    - "Read more" toggle if > 4 lines (animates height)
+  
+  Key metrics strip (4 cards, horizontal):
+    Each card: glass-card, centered
+      - Number: Syne 800 var(--text-2xl), gradient text
+      - Label: DM Sans 12px var(--text-muted)
+      - Lucide icon top: icon-lg, stroke: var(--accent-blue)
+      Icons: "users" / "graduation-cap" / "trending-up" / "calendar"
+
+FACILITIES SECTION
+──────────────────
+Category tab toggle:
+  "Academic" / "Sports" / "Residential" / "Infrastructure"
+  Pill button group, active: var(--accent-blue) background
+
+Icon grid (responsive, 4-col → 2-col → 1-col):
+  Each facility item (glass-card, hover glow):
+    - Lucide icon (icon-xl, centered, stroke: var(--accent-blue))
+      Icon for each facility defined in icon reference map above
+    - Label: DM Sans 14px 500 centered, var(--text-primary)
+    - Sub-label: DM Sans 12px, var(--text-muted) 
+      (e.g. "AC Lab — 40 seats")
+
+FEE STRUCTURE TABLE
+───────────────────
+Toggle buttons: "Annual" / "Per Term" — pill group
+
+Table:
+  border-collapse: separate; border-spacing: 0
+  Header row: background: var(--accent-blue); color: white; Syne 600 13px
+  Even rows: background: var(--bg-overlay)
+  Odd rows: background: var(--bg-surface)
+  Total column: color: var(--accent-gold); DM Mono font; font-weight 700
+  Row hover: background: rgba(59,130,246,0.06)
+  All borders: var(--border-subtle)
+  First/last column border-radius on header
+
+Note row below table:
+  Lucide "info" icon-xs + italic DM Sans 12px var(--text-muted)
+
+QUICK INFO SIDEBAR (sticky)
+──────────────────────────
+glass-card, width: 300px, padding: 24px
+
+Each row:
+  - Lucide icon (icon-sm, stroke: var(--text-muted)) left
+  - Label: DM Sans 12px var(--text-muted)
+  - Value: DM Sans 14px 500 var(--text-primary)
+  - Divider between rows: 1px var(--border-subtle)
+
+Contact actions:
+  Phone: Primary button full-width, Lucide "phone" icon
+  WhatsApp: Green button (#25D366), Lucide "message-circle" icon
+  Email: Secondary button, Lucide "mail" icon
+  Apply: Gold CTA button full-width, Lucide "zap" icon
+  "View on Map": Ghost button, Lucide "map-pin" icon
+
+════════════════════════════════════════════════════════════
+  06 — PAGE 4: TRANSPORT & LOCATION
+════════════════════════════════════════════════════════════
+
+LOCATION INPUT BAR
+──────────────────
+background: var(--bg-surface); border-bottom: 1px solid var(--border-subtle)
+padding: 14px 40px; display: flex; align-items: center; gap: 16px
+
+Label: Lucide "map-pin" icon-sm + DM Sans 14px 500 "Your Location"
+Input: styled pill, glass-card background, Lucide "search" icon left,
+       placeholder: "Enter your area or pin code..."
+       focus: border var(--accent-blue) + glow
+Auto-detect button: Lucide "crosshair" icon + "Detect" text, ghost button
+CTA: "Calculate Distance" primary button with Lucide "navigation" icon
+
+SPLIT LAYOUT: Map 60% / Panel 40%
+
+MAP AREA
+─────────
+Leaflet.js map with CartoDB Dark Matter tile layer:
+  URL: https://cartodb-basemaps-{s}.global.ssl.fastly.net/dark_all/{z}/{x}/{y}.png
+
+Custom markers (SVG, no emoji):
+  School marker: 
+    SVG pin shape (40px tall), fill: var(--accent-blue)
+    White circle center with DM Sans "S" initial
+    CSS ripple animation: pulsing box-shadow rings
+
+  Landmark markers (smaller, 28px):
+    Hospital:   fill: #EF4444
+    Bus stop:   fill: #F59E0B
+    Metro:      fill: #A855F7
+    Market:     fill: #10B981
+    Each has a white SVG icon inside (matching lucide path)
+
+Route overlay:
+  School bus route: dashed line, var(--accent-blue), opacity 0.5
+  Walking path:     dotted line, var(--accent-green), opacity 0.5
+  
+Zoom controls (custom styled):
+  Top-right, glass-card style buttons, "+" and "−" text or 
+  Lucide "plus"/"minus" icons
+
+Map legend:
+  Bottom-left, glass-card, compact, 4 colored dot rows + labels
+
+DISTANCE PANEL
+──────────────
+glass-card, full height, overflow-y: auto
+
+Distance result card (top, prominent):
+  background: var(--grad-blue); border-radius: var(--radius-lg)
+  padding: 24px; text-align: center
+  Large number: Syne 800 48px white (animated count-up)
+  Unit "km" smaller: Syne 600 24px white opacity 0.8
+  School name: DM Sans 13px rgba(255,255,255,0.7)
+
+Travel time cards (3-col mini grid):
+  Car:     Lucide "car" icon-lg + "22 min"
+  Bus:     Lucide "bus" icon-lg + "38 min"
+  Walking: Lucide "footprints" icon-lg + "1h 40m"
+  Each: glass-card, centered, icon stroke: var(--accent-blue)
+  Duration: DM Mono 16px 700 var(--text-primary)
+
+Transport Routes:
+  Section heading: DM Sans 11px uppercase var(--text-muted)
+  Each route item:
+    Left: colored icon circle (Lucide "bus"/"train" matching mode)
+    Title: DM Sans 14px 500
+    Details: DM Sans 12px var(--text-muted)
+    Timing: DM Mono 12px var(--accent-gold)
+    Chevron right: Lucide "chevron-right" icon-sm, muted
+
+════════════════════════════════════════════════════════════
+  07 — PAGE 5: ADMISSION
+════════════════════════════════════════════════════════════
+
+DEADLINE COUNTDOWN BANNER
+──────────────────────────
+background: linear-gradient(90deg, #1D4ED8, #4F46E5)
+padding: 18px 40px; display: flex; align-items: center; justify-content: space-between
+
+Left: Lucide "clock" icon-md white + 
+      "Application Deadline:" DM Sans 14px 500 white +
+      "February 28, 2025" DM Sans 14px bold white
+
+Center: Countdown — 4 flip-style boxes (Days / Hours / Minutes / Seconds)
+  Each box: background: rgba(0,0,0,0.2); border-radius: var(--radius-sm)
+            padding: 8px 12px; Syne 700 28px white (the number)
+            DM Sans 10px uppercase letter-spacing rgba(255,255,255,0.6) (label)
+  Separator colons: Syne 700 24px white
+
+Right: Gold CTA "Apply Now" button with Lucide "zap" icon
+
+TIMELINE (horizontal, scrollable on mobile)
+────────────────────────────────────────────
+Container: glass-card, padding: 32px
+  Connecting line: 2px var(--border-default) horizontal
+  Progress line overlay: var(--accent-blue), width animates on load
+
+5 steps:
+  Completed (past):
+    Dot: 36px circle, background: var(--accent-green), 
+         Lucide "check" icon inside (icon-sm white)
+    Label: DM Sans 13px 500, color: var(--accent-green)
+    Date: DM Mono 12px var(--text-muted)
+  
+  Current (active):
+    Dot: 36px circle, background: var(--accent-blue)
+         + outer ring: 6px border var(--accent-blue-glow)
+         + CSS pulse animation on the ring
+    Label: DM Sans 13px 600 var(--text-primary)
+    Status badge: "In Progress" — green pulsing dot + text
+  
+  Upcoming:
+    Dot: 36px circle, background: var(--bg-elevated), 
+         border: 2px solid var(--border-default)
+         Step number in DM Mono 14px var(--text-muted)
+    Label: DM Sans 13px var(--text-muted)
+
+PROCESS STEPS (left col, 60% width)
+─────────────────────────────────────
+Each step card (glass-card, margin-bottom: 12px):
+  Layout: flex row
+  Left: step number circle (36px, var(--grad-blue), Syne 700 16px white)
+        Connected to next step via a 2px dashed line (CSS pseudo-element)
+  Right:
+    Title: Syne 600 16px var(--text-primary)
+    Description: DM Sans 14px var(--text-secondary), line-height 1.6
+    Accordion "View Details" toggle:
+      Trigger: DM Sans 13px var(--accent-blue) + Lucide "chevron-down" icon-xs
+      Expanded: detailed sub-steps, documents list
+
+RIGHT COLUMN (40% width, sticky)
+──────────────────────────────────
+Eligibility Card (glass-card):
+  Title: "Eligibility" + Lucide "check-circle" icon-md var(--accent-green)
+  Interactive age input:
+    "My child is" + number input (styled, 60px wide) + "years old"
+    → JS instantly shows: "Eligible for Grade X"
+    → Ineligible: shows why with red text + Lucide "alert-circle"
+  
+  Age table: compact, alternating rows
+    Column 1: Grade, Column 2: Age range (DM Mono font)
+
+Documents Checklist Card (glass-card):
+  Each document:
+    Checkbox (custom styled — see checkbox spec above)
+    Document name: DM Sans 13px
+    Lucide "file-up" icon-sm, stroke: var(--text-muted)
+    "How to obtain" tooltip trigger: Lucide "info" icon-xs, 
+      on hover: floating tooltip (glass-card, 200px, 
+      DM Sans 12px, absolute positioned)
+  Progress bar at top showing X/N documents ready
+  bar fill: var(--grad-blue)
+
+Academic Requirements Card (glass-card):
+  Accordion items, each with Lucide "check" icon var(--accent-green)
+
+CTA BANNER (bottom, full bleed)
+────────────────────────────────
+background: linear-gradient(135deg, #070B14 0%, #1D4ED8 50%, #4F46E5 100%)
+padding: 56px; text-align: center
+
+Heading: Syne 800 var(--text-3xl) white
+Sub: DM Sans 16px rgba(255,255,255,0.7)
+Repeat mini countdown
+
+Two buttons side by side:
+  1. Gold CTA: "Apply Online Now" + Lucide "zap" icon
+  2. Secondary white outline: "Download Form" + Lucide "download" icon
+
+════════════════════════════════════════════════════════════
+  08 — RESPONSIVE BEHAVIOR
+════════════════════════════════════════════════════════════
+
+Breakpoints:
+  --bp-sm:  480px
+  --bp-md:  768px
+  --bp-lg:  1024px
+  --bp-xl:  1280px
+
+Mobile (< 768px):
+  - Navbar: hamburger Lucide "menu" → full-screen overlay
+  - Hero: single column, h1 font-size 38px
+  - Bento grid: 1 column
+  - Directory: sidebar becomes bottom sheet
+    Handle bar (40×4px rounded, var(--border-strong)) at top of sheet
+    Draggable pull-up, 70vh max height, overflow-y: scroll
+  - School list cards: vertical stack (image top, content below)
+  - Compare bar: full width, stacked
+  - Map: full screen, bottom panel slides up, 50vh height
+  - Timeline: vertical (flex-direction: column), connecting line left side
+  - Detail tabs: horizontal scroll, no scrollbar visible
+    (overflow-x: auto; scrollbar-width: none)
+  - Stats ribbon: 2×2 grid
+  - How it works: 2×2 grid → 1 col on very small
+  - CTA banner: stacked layout
+
+════════════════════════════════════════════════════════════
+  09 — PERFORMANCE & QUALITY
+════════════════════════════════════════════════════════════
+
+LOADING STATES (skeleton screens only — no spinners):
+  School list: skeleton cards with shimmer animation
+    background: linear-gradient(90deg, var(--bg-elevated) 25%, 
+    var(--bg-surface) 50%, var(--bg-elevated) 75%)
+    background-size: 200% 100%
+    animation: shimmer 1.5s infinite
+  All skeleton elements use border-radius matching final elements
+
+ACCESSIBILITY:
+  - All interactive elements have :focus-visible outlines
+    outline: 2px solid var(--accent-blue); outline-offset: 3px
+  - Skip to main content link (visible on focus, sr-only otherwise)
+  - All icon-only buttons: aria-label="[action description]"
+  - Role and aria-expanded on all accordion/dropdown triggers
+  - aria-current="page" on active nav link
+  - WCAG AA contrast: all text meets 4.5:1 minimum
+  - Form inputs: associated <label> elements (visually hidden if needed)
+  - Tab order: logical, no keyboard traps
+  - Reduced motion: @media (prefers-reduced-motion: reduce) — 
+    disable all transitions and animations, respect user preference
+
+SEO:
+  - Semantic HTML: <nav>, <main>, <section>, <article>, <aside>, <footer>
+  - h1 on every page, h2 for sections, h3 for cards
+  - meta description, og:title, og:description on each page
+  - All images: descriptive alt text
+  - Lucide icons: aria-hidden="true" when decorative
+
+CUSTOM SCROLLBAR:
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: var(--bg-surface); }
+  ::-webkit-scrollbar-thumb { background: var(--border-strong); 
+                               border-radius: 3px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--accent-blue); }
+
+LIGHTHOUSE TARGETS:
+  Performance: > 88
+  Accessibility: > 92
+  Best Practices: > 92
+  SEO: > 90
+
+════════════════════════════════════════════════════════════
+  10 — TECH SPEC
+════════════════════════════════════════════════════════════
+
+Single HTML file (for assignment submission / CodePen):
+  - All CSS in <style> block
+  - All JS in <script> block
+  - Lucide Icons via CDN script tag
+  - Leaflet.js via CDN (for map page)
+  - Google Fonts via <link>
+  - No build tools, no framework dependencies
+  - All page navigation via JS classList toggle + CSS transitions
+  - Intersection Observer for scroll animations (no GSAP dependency)
+  - All animations: CSS @keyframes + JS classList triggers
+  - Map: Leaflet with OpenStreetMap/CartoDB tiles (free, no API key)
+  - Typewriter: vanilla JS setInterval
+  - Counter animation: requestAnimationFrame
+  - Accordion: CSS max-height transition + JS toggle
+  - Range slider: HTML <input type="range"> custom-styled via CSS
+  - Countdown: setInterval updating DOM every 1000ms
+
+FILE STRUCTURE (if split into multiple files):
+  index.html
+  style.css
+  main.js
+  pages/
+    home.html
+    directory.html
+    detail.html
+    location.html
+    admission.html
+
+════════════════════════════════════════════════════════════
+
+BUILD THIS. Every decision must feel intentional. The user 
+is a parent who just moved to a new state — they are stressed, 
+overwhelmed, and need clarity. This platform gives them that 
+clarity through a design language that is calm, confident, and 
+premium. Dark backgrounds reduce anxiety. Clear typography 
+builds trust. Structured information reduces cognitive load.
+
+Make every pixel earn its place.
+
+════════════════════════════════════════════════════════════
